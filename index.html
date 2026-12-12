@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d24">
+  <title>IMIRA AI — Your Friendly AI Assistant</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080c22; --panel:#121936; --accent:#8b75ff; --text:#f7f7ff; --muted:#c1c5df; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif; color:var(--text);
+      background:radial-gradient(circle at 80% 10%,#35276d 0,transparent 32%),linear-gradient(145deg,#080c22,#111a3b 55%,#211747); }
+    header { max-width:1120px; margin:auto; padding:26px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:21px; letter-spacing:.4px; }
+    .logo { width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#9d8aff,#5b4bd8);box-shadow:0 8px 28px #7761ff55;font-size:22px; }
+    .status { color:#c8c4ff; font-size:13px; border:1px solid #7668bd66; border-radius:30px; padding:9px 13px; }
+    main { max-width:1120px; margin:30px auto 0; padding:24px; display:grid; grid-template-columns:1.05fr .95fr; gap:36px; align-items:center; }
+    .eyebrow { color:#b9aaff; text-transform:uppercase; letter-spacing:2px; font-size:12px; font-weight:700; }
+    h1 { font-size:clamp(42px,6vw,68px); line-height:1.04; margin:18px 0; letter-spacing:-2px; }
+    h1 span { background:linear-gradient(90deg,#c2b5ff,#8cdeff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { max-width:560px; color:var(--muted); font-size:18px; line-height:1.75; }
+    .actions { display:flex; gap:13px; flex-wrap:wrap; margin-top:28px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; border-radius:14px; padding:14px 21px; font-weight:700; color:white; background:linear-gradient(100deg,#8068f5,#5c7de9); box-shadow:0 10px 30px #6559dd44; }
+    .hint { color:#c4c8e2; font-size:13px; margin-top:15px; }
+    .preview { border:1px solid #8b83d455; background:linear-gradient(145deg,#171f43dd,#17132fdd); border-radius:28px; padding:25px; box-shadow:0 24px 80px #0005; }
+    .preview-top { display:flex; align-items:center; gap:12px; padding-bottom:18px; border-bottom:1px solid #ffffff18; }
+    .avatar { width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#a18dff,#58c8ef);display:grid;place-items:center;font-size:22px;font-weight:800; }
+    .preview-top strong { display:block; }
+    .online { color:#8fe5bb; font-size:12px; margin-top:4px; }
+    .bubble { margin:22px 0 15px; background:#252d55; border:1px solid #ffffff12; border-radius:18px 18px 18px 5px; padding:17px; color:#eef0ff; line-height:1.6; }
+    .prompt { border:1px solid #ffffff20; background:#0d1430; border-radius:15px; padding:15px; color:#aeb5d5; font-size:14px; }
+    .features { max-width:1120px; margin:36px auto 0; padding:0 24px 65px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .feature { background:#ffffff0b; border:1px solid #ffffff14; border-radius:18px; padding:20px; }
+    .feature b { display:block; margin:8px 0; }
+    .feature p { color:var(--muted); font-size:14px; line-height:1.6; margin:0; }
+    footer { text-align:center; color:#929aba; padding:22px; border-top:1px solid #ffffff12; font-size:13px; }
+    @media(max-width:760px) { main { grid-template-columns:1fr; margin-top:8px; } .features { grid-template-columns:1fr; } header { padding:18px; } .status { font-size:11px; } }
+  </style>
+
+  <!-- IMIRA CHATBOT CONNECTION:
+       Paste the COMPLETE second <script ...></script> line from Botpress here.
+       The URL shared in chat was cut off, so the real chatbot cannot be connected yet. -->
+  <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo">✦</div> IMIRA AI</div>
+    <div class="status">✦ Your AI companion</div>
+  </header>
+
+  <main>
+    <section>
+      <div class="eyebrow">A little help, whenever you need it</div>
+      <h1>Meet your new<br><span>AI assistant.</span></h1>
+      <p class="lead">Ask questions, explore ideas, learn something new, and get helpful explanations. IMIRA is here to make learning and everyday questions easier.</p>
+      <div class="actions">
+        <a class="btn" href="#chat">Start exploring ↓</a>
+      </div>
+      <p class="hint">Use the IMIRA chat bubble in the bottom corner once the Botpress connection is added.</p>
+    </section>
+
+    <section class="preview" id="chat" aria-label="IMIRA introduction">
+      <div class="preview-top">
+        <div class="avatar">I</div>
+        <div><strong>IMIRA</strong><div class="online">● Friendly AI assistant</div></div>
+      </div>
+      <div class="bubble">
+        <div id="timeGreeting" style="font-weight:800;font-size:18px;margin-bottom:8px;">Hello!</div>
+        <div id="greetingMessage">I'm IMIRA. I'm here to help you learn, explore ideas, and find answers. What shall we talk about today?</div>
+      </div>
+      <div class="prompt">Your conversation with IMIRA will appear in the chat widget.</div>
+    </section>
+  </main>
+
+  <section class="features">
+    <div class="feature"><div>💡</div><b>Ask anything</b><p>Get help with everyday questions and curious ideas.</p></div>
+    <div class="feature"><div>📚</div><b>Learn with ease</b><p>Explore subjects and understand topics in simple words.</p></div>
+    <div class="feature"><div>✨</div><b>Explore ideas</b><p>Brainstorm, discover, and make learning more engaging.</p></div>
+  </section>
+
+  <footer>© 2026 IMIRA AI · Made for curious minds</footer>
+
+  <script>
+    // A friendly welcome based on the visitor's local time.
+    (function () {
+      const hour = new Date().getHours();
+      let greeting = "Hello!";
+      let message = "I'm IMIRA. I'm here to help you learn, explore ideas, and find answers. What shall we talk about today?";
+
+      if (hour >= 5 && hour < 12) {
+        greeting = "Good morning! ☀️";
+        message = "Have a lovely day! What can I help you with today?";
+      } else if (hour >= 12 && hour < 17) {
+        greeting = "Good afternoon! 🌤️";
+        message = "Hope your day is going well! What shall we explore today?";
+      } else if (hour >= 17 && hour < 21) {
+        greeting = "Good evening! 💜";
+        message = "Welcome to IMIRA! Tell me what you'd like to know.";
+      } else {
+        greeting = "Hello! 🌙";
+        message = "Welcome to IMIRA. What can I help you with?";
+      }
+
+      document.getElementById("timeGreeting").textContent = greeting;
+      document.getElementById("greetingMessage").textContent = message;
+    })();
+  </script>
+
+<script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/12/11/10/20261211101834-76DMMZ2R.js" defer></script>
+
+</body>
+</html>
+
