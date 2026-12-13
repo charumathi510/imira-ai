@@ -1,5 +1,5 @@
-const CACHE_NAME = "imira-ai-v1";
-const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
+const CACHE_NAME = const CACHE_NAME = "imira-ai-v2";
+const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png","./icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
